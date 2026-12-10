@@ -87,6 +87,12 @@ jobs:
           sed -i "s|/tarball/v[0-9.]\+|/tarball/$VERSION|g" content/ssg-datastreams.yaml
           sed -i "s|revision: '.*'|revision: '$REVISION'|" content/ssg-datastreams.yaml
 
+          # Fedora CPE references must be reviewed against the generated datastream.
+          sed -i "s|package: scap-security-guide-0\.[0-9]\+\.[0-9]\+|package: scap-security-guide-${VERSION#v}|g" content/ssg-fedora-content.yaml
+          sed -i "s|^version: 0\.[0-9]\+\.[0-9]\+|version: ${VERSION#v}|" content/ssg-fedora-content.yaml
+          sed -i "s|/tarball/v[0-9.]\+|/tarball/$VERSION|g" content/ssg-fedora-content.yaml
+          sed -i "s|revision: '.*'|revision: '$REVISION'|" content/ssg-fedora-content.yaml
+
       - name: Update Dockerfile
         if: steps.version.outputs.skip != 'true'
         run: |
@@ -116,10 +122,12 @@ jobs:
             - Updated src/content.Dockerfile (build version)
             - Updated content/ssg-ansible-tasks.yaml (metadata)
             - Updated content/ssg-datastreams.yaml (metadata)
+            - Updated content/ssg-fedora-content.yaml (metadata)
 
             ### Before Merging
             - [ ] Review [upstream release notes](https://github.com/ComplianceAsCode/content/releases/tag/${{ steps.version.outputs.version }})
             - [ ] Verify metadata files are correct
+            - [ ] Review Fedora CPE references against the generated datastream
 
             ---
             🤖 Automated PR

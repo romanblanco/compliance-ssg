@@ -1,4 +1,4 @@
-revision: '2026-11-25'
+revision: '2026-12-10'
 supported:
   RHEL-8.0:
     - package: scap-security-guide-0.1.82
@@ -100,3 +100,9 @@ supported:
     - package: scap-security-guide-0.1.82
       version: 0.1.82
       source_url: https://github.com/ComplianceAsCode/content/tarball/v0.1.82
+  FEDORA-45.0:
+    - package: scap-security-guide-0.1.82
+      version: 0.1.82
+      source_url: https://github.com/ComplianceAsCode/content/tarball/v0.1.82
+      profiles:
+        standard:

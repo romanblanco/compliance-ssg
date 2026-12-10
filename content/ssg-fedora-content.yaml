@@ -1,0 +1,16 @@
+# CPE references alone are not a claim of Compliance support.
+# Supported releases and profiles are listed in ssg-datastreams.yaml.
+revision: '2026-12-10'
+product: fedora
+package: scap-security-guide-0.1.82
+version: 0.1.82
+source_url: https://github.com/ComplianceAsCode/content/tarball/v0.1.82
+benchmark_id: xccdf_org.ssgproject.content_benchmark_FEDORA
+upstream_cpe_versions:
+  - '39'
+  - '40'
+  - '41'
+  - '42'
+  - '43'
+  - '44'
+  - '45'

@@ -4,7 +4,7 @@ set -e
 
 REPOSITORY="$1"
 REVISION="$2"
-RHEL_VERSIONS="$3"
+PRODUCTS="$3"
 PLAYBOOKS_DIRECTORY="${4:-playbooks}"
 DATASTREAMS_DIRECTORY="${5:-datastreams}"
 
@@ -24,7 +24,7 @@ main() {
   mkdir -p "$DATASTREAMS_DIRECTORY"
 
   # Build content directly from ComplianceAsCode/content repository
-  build_upstream_content "$REPOSITORY" "$REVISION" "$RHEL_VERSIONS" "$TMP_WORKDIR"
+  build_upstream_content "$REPOSITORY" "$REVISION" "$PRODUCTS" "$TMP_WORKDIR"
 
   rm -rf "$TMP_WORKDIR"
 }
@@ -83,7 +83,7 @@ download_ssg_content() {
 build_upstream_content() {
   local REPOSITORY="$1"
   local REVISION="$2"
-  local RHEL_VERSIONS="$3"
+  local PRODUCTS="$3"
   local TMP_WORKDIR="$4"
 
   echo "Building content from upstream repository: $REPOSITORY at $REVISION"
@@ -93,13 +93,13 @@ build_upstream_content() {
 
   cd "$TMP_WORKDIR" || return 1
 
-  # Parse RHEL versions from input parameter or use default
-  local RHEL_VERSIONS_LIST="${RHEL_VERSIONS:-rhel8 rhel9 rhel10}"
-  echo "Processing RHEL versions: $RHEL_VERSIONS_LIST"
+  # Parse products from input parameter or use default
+  local PRODUCTS_LIST="${PRODUCTS:-rhel8 rhel9 rhel10 fedora}"
+  echo "Processing products: $PRODUCTS_LIST"
 
-  # Build and extract content for each RHEL version
+  # Build and extract content for each product
   # Note: must extract after each build because build_product cleans the build dir
-  for version in $RHEL_VERSIONS_LIST; do
+  for version in $PRODUCTS_LIST; do
     echo "Building $version"
     ./build_product "$version"
 
